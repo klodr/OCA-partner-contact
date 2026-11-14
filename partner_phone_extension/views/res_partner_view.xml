@@ -19,14 +19,10 @@
             <field name="phone" position="after">
                 <field name="phone_extension" string="Extn." />
             </field>
+            <!-- 18.0: the contact card (t-name="card") declares no field list and has no
+                 oe_kanban_details block; the field shown in the card is loaded by itself -->
             <xpath
-                expr="/form/sheet/notebook/page/field/kanban/field[@name='phone']"
-                position="after"
-            >
-                <field name="phone_extension" />
-            </xpath>
-            <xpath
-                expr="//div[hasclass('oe_kanban_details')]/div[@t-if='record.phone.raw_value']"
+                expr="//field[@name='child_ids']/kanban//div[@t-if='record.phone.raw_value']"
                 position="after"
             >
                 <div t-if="record.phone_extension.raw_value">
@@ -35,7 +31,7 @@
                 </div>
             </xpath>
             <xpath
-                expr="/form/sheet/notebook/page/field/form/sheet/group/group/field[@name='phone']"
+                expr="//field[@name='child_ids']/form//field[@name='phone']"
                 position="after"
             >
                 <field name="phone_extension" string="Extn." />
